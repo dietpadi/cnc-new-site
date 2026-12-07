@@ -535,7 +535,7 @@ section { padding: var(--section-gap) 0; position: relative; }
 }
 
 /* Mobile nav */
-@media (max-width: 720px) {
+@media (max-width: 960px) {
 	.site-header { position: relative; }
 	.nav-toggle { display: block; }
 	.site-nav {
@@ -851,4 +851,60 @@ body.has-basket .site-footer { padding-bottom: 6rem; }
 	.basket-bar { bottom: 0.5rem; padding-left: 1rem; }
 	.basket-bar .btn { padding: 0.75rem 1rem; }
 	.basket-dialog { padding: 1.1rem; }
+}
+
+/* Header basket button (all pages). Desktop: after the nav, icon + label.
+   Mobile: icon only, next to the menu toggle so it's always visible. */
+.site-header > nav { margin-left: auto; }
+.header-basket {
+	order: 3;
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin-left: 1.5rem;
+	padding: 0.55rem 0.9rem;
+	border: 1px solid var(--color-border);
+	border-radius: 999px;
+	color: var(--color-contrast);
+	text-decoration: none;
+	font-size: 0.92rem;
+	font-weight: 600;
+	background: var(--color-base);
+	transition: border-color 0.2s ease, color 0.2s ease;
+}
+.header-basket:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.header-basket svg { width: 20px; height: 20px; flex-shrink: 0; }
+.header-basket__count {
+	min-width: 1.35rem;
+	height: 1.35rem;
+	padding: 0 0.35rem;
+	border-radius: 999px;
+	background: var(--color-citrus);
+	color: #fff;
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1.35rem;
+	text-align: center;
+}
+.header-basket__count[hidden] { display: none; }
+@media (max-width: 960px) {
+	.header-basket { order: 0; margin-left: auto; margin-right: 0.5rem; padding: 0.5rem 0.65rem; }
+	.header-basket__label { display: none; }
+	.nav-toggle { order: 1; }
+	.site-header > nav { margin-left: 0; }
+}
+/* Keep nav items on one line now the header also holds the basket button;
+   tighten spacing and drop the "Basket" label before things get cramped. */
+.site-nav a { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1320px) {
+	.site-nav { gap: 1.2rem; }
+	.header-basket { margin-left: 1rem; padding: 0.55rem 0.7rem; }
+	.header-basket__label { display: none; }
+}
+@media (min-width: 961px) and (max-width: 1080px) {
+	.site-nav { gap: 0.9rem; }
+	.site-nav a { font-size: 0.88rem; }
+	.site-nav a.btn { padding: 0.5rem 0.8rem !important; }
+	.site-title img { height: 38px; }
 }

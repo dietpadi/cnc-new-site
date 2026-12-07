@@ -198,8 +198,31 @@
 			: 'Online payment is being set up. For now, your order opens in WhatsApp so we can confirm it with you.';
 	}
 
+	/* Header basket button (every page): shows the item count. */
+	function setHeaderCount(n) {
+		Array.prototype.forEach.call(document.querySelectorAll('[data-basket-link]'), function (a) {
+			var c = a.querySelector('.header-basket__count');
+			if (c) { c.textContent = n; c.hidden = n === 0; }
+			a.setAttribute('aria-label', 'Basket, ' + plural(n, 'item', 'items'));
+		});
+	}
+
+	/* Count straight from storage, for pages without the product list. */
+	function storedCount() {
+		var n = 0;
+		try {
+			var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+			Object.keys(saved).forEach(function (id) {
+				var q = parseInt(saved[id], 10);
+				if (q > 0) n += Math.min(q, MAX_QTY);
+			});
+		} catch (e) { /* ignore */ }
+		return n;
+	}
+
 	function render() {
 		var t = totals(), r = rule(t);
+		setHeaderCount(t.items);
 		renderCards();
 		renderBar(t, r);
 		renderDialog(t, r);
@@ -335,7 +358,11 @@
 
 	function init() {
 		var cards = document.querySelectorAll('.card.product[data-id]');
-		if (!cards.length || !$('basket-dialog')) return;
+		if (!cards.length || !$('basket-dialog')) {
+			// Not the shop page: the header button just links to shop.html#basket.
+			setHeaderCount(storedCount());
+			return;
+		}
 
 		Array.prototype.forEach.call(cards, function (el) {
 			var id = el.dataset.id;
@@ -373,7 +400,11 @@
 			}
 		});
 
-		$('basket-open').addEventListener('click', function () { showView(false); formMsg(''); render(); openDialog(); });
+		function openBasket() { showView(false); formMsg(''); render(); openDialog(); }
+		$('basket-open').addEventListener('click', openBasket);
+		Array.prototype.forEach.call(document.querySelectorAll('[data-basket-link]'), function (a) {
+			a.addEventListener('click', function (e) { e.preventDefault(); openBasket(); });
+		});
 		$('basket-close').addEventListener('click', closeDialog);
 		$('basket-done-close').addEventListener('click', function () { closeDialog(); showView(false); });
 		$('basket-dialog').addEventListener('click', function (e) {
@@ -386,6 +417,8 @@
 		$('basket-form').addEventListener('submit', onSubmit);
 
 		render();
+		// Arriving from another page's header button (shop.html#basket).
+		if (location.hash === '#basket') openBasket();
 	}
 
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

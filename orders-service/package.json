@@ -1,0 +1,15 @@
+{
+  "name": "cnc-orders-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Emails a packing slip for every paid CNC Smartfoods order (Paystack webhook).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "nodemailer": "6.9.16"
+  }
+}

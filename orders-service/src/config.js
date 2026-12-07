@@ -17,6 +17,13 @@ function loadConfig(env = process.env) {
 		orderEmailTo: list(env.ORDER_EMAIL_TO || 'orders@citadelnutritionconsult.com'),
 		mailFrom: env.MAIL_FROM || 'no-reply@citadelnutritionconsult.com',
 		mailFromName: env.MAIL_FROM_NAME || 'CNC Smartfoods Orders',
+		// Where processed orders are remembered: a Railway volume mount path.
+		stateDir: env.STATE_DIR || '',
+		pollEnabled: (env.POLL_ENABLED || 'true') !== 'false',
+		pollIntervalMs: Math.max(30, Number(env.POLL_INTERVAL_SECONDS) || 120) * 1000,
+		pollInitialDelayMs: 10 * 1000,
+		pollOverlapMs: (Number(env.POLL_OVERLAP_HOURS) || 2) * 3600 * 1000,
+		firstRunLookbackMs: (Number(env.FIRST_RUN_LOOKBACK_HOURS) || 24) * 3600 * 1000,
 		email: {
 			provider,
 			smtp: {

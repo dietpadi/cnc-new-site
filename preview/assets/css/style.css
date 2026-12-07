@@ -487,6 +487,14 @@ section { padding: var(--section-gap) 0; position: relative; }
 	object-fit: contain;
 }
 
+/* Wide multi-pack shots (bundles): let the landscape image use the card's
+   full width rather than capping its height at the single-pack size. */
+.product-shot--wide img {
+	width: 100%;
+	max-height: none;
+	aspect-ratio: 16 / 9;
+}
+
 /* Book/e-book cover renders already include their own shadow and background */
 .book-cover {
 	width: 100%;

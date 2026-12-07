@@ -95,7 +95,7 @@
 			<div>
 				<p class="eyebrow">CNC Smart Foods</p>
 				<h1>Indigenous foods, minimally processed</h1>
-				<p style="font-size:1.15rem;">Gluten-free, NAFDAC-registered whole foods with no preservatives or artificial color, positioned for managing diabetes, malnutrition, cancer, heart disease, and arthritis. Each pack is bought directly through its own secure Paystack checkout, no account or cart needed.</p>
+				<p style="font-size:1.15rem;">Gluten-free, NAFDAC-registered whole foods with no preservatives or artificial color, positioned for managing diabetes, malnutrition, cancer, heart disease, and arthritis. Delivery is free anywhere in Nigeria: add your packs to the basket, mix and match, and pay securely with Paystack. No account needed.</p>
 			</div>
 			<img class="photo-cover" src="images/cnc/cnc-nutrition-hub (1).JPG" alt="The Nutrition Hub, CNC's retail shop for healthy foods and products">
 		</div>
@@ -109,148 +109,112 @@
 	<section class="section-warm">
 		<div class="wrap">
 
+			<ul class="order-terms" aria-label="Ordering terms">
+				<li><strong>Free nationwide delivery</strong> on every order</li>
+				<li><strong>Teas:</strong> minimum 3, mix and match</li>
+				<li><strong>Foods:</strong> minimum 4, mix and match</li>
+				<li><strong>Teas + foods together:</strong> minimum 4 items</li>
+				<li><strong>Bundles</strong> can be ordered on their own</li>
+			</ul>
+
+			<noscript><p class="text-center"><strong>Ordering needs JavaScript.</strong> To order without it, message us on <a href="https://wa.me/2349046758079">WhatsApp</a>.</p></noscript>
+
+			<!-- Each product's price lives ONLY in data-price; assets/basket.js
+			     writes it into the card and uses it for the basket total, so the
+			     page and the checkout can never disagree. Prices include delivery. -->
+
 			<h3 class="shop-group-heading">Wellness Bundles</h3>
 			<div class="grid grid-2 motion-stagger">
 
-				<div class="card">
+				<div class="card product" data-id="nutrifuels-bundle" data-name="CNC Nutrifuels Bundle" data-group="bundle" data-price="20000">
 					<div class="product-shot product-shot--wide"><img src="images/smartfoods/cnc-nutrifuel-pack.webp" alt="CNC Nutrifuels bundle: Bean Flour, Finger Millet Flour, Acha Grains and Acha Flour packs" loading="lazy"></div>
 					<span class="badge">New</span>
 					<h3>CNC Nutrifuels Bundle</h3>
 					<p>Essential pantry fuel providing powerful nutrition, sustained energy, and versatile meal prep.</p>
 					<p style="font-size:0.9rem;"><strong>In the box:</strong> Acha Flour, Acha Grains, Finger Millet Flour, Bean Flour.</p>
-					<p class="price">₦17,500</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
+					<p class="price"></p>
+					<div class="add-control"></div>
 				</div>
 
-				<div class="card">
+				<div class="card product" data-id="tea-essentials-bundle" data-name="CNC Tea Essentials Bundle" data-group="bundle" data-price="18000">
 					<div class="product-shot product-shot--wide"><img src="images/smartfoods/cnc-nutri-essentials.webp" alt="CNC Tea Essentials bundle: Moringa, Zobo and Cinnamon herbal tea boxes" loading="lazy"></div>
 					<span class="badge">New</span>
 					<h3>CNC Tea Essentials Bundle</h3>
 					<p>A curated selection of nutritious teas for daily wellness, immunity, and calm.</p>
 					<p style="font-size:0.9rem;"><strong>In the box:</strong> Moringa, Zobo, and Cinnamon herbal teas.</p>
-					<p class="price">₦15,500</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
+					<p class="price"></p>
+					<div class="add-control"></div>
 				</div>
 
 			</div>
 
-			<h3 class="shop-group-heading">Flours &amp; Grains</h3>
-			<div class="grid grid-3 motion-stagger">
+			<h3 class="shop-group-heading">Flours &amp; Grains <span class="group-min">Minimum 4, mix and match</span></h3>
+			<div class="grid grid-4 motion-stagger">
 
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/acha flour mockup.png" alt="CNC Acha Flour (Fonio), 900g"></div>
-					<h3>Acha Flour (900g)</h3>
-					<p>Gluten-free fonio flour, suitable for swallow and pancake. Rich in fibre and protein, and helps control blood sugar. NAFDAC-registered.</p>
-					<p class="price">₦3,960</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
-				</div>
-
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/acha grain mockup.png" alt="CNC Acha Grains (Fonio), 900g"></div>
+				<div class="card product" data-id="acha-grains" data-name="Acha Grains (900g)" data-group="food" data-price="6460">
+					<div class="product-shot"><img src="images/smartfoods/New folder/acha grain mockup.png" alt="CNC Acha Grains (Fonio), 900g" loading="lazy"></div>
 					<h3>Acha Grains (900g)</h3>
 					<p>Whole-grain fonio, suitable for jollof, moi-moi, pudding, and swallow. NAFDAC-registered.</p>
-					<p class="price">₦3,960</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
+					<p class="price"></p>
+					<div class="add-control"></div>
 				</div>
 
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/bean flour mockup.png" alt="CNC Bean Flour, 900g"></div>
+				<div class="card product" data-id="acha-flour" data-name="Acha Flour (900g)" data-group="food" data-price="6460">
+					<div class="product-shot"><img src="images/smartfoods/New folder/acha flour mockup.png" alt="CNC Acha Flour (Fonio), 900g" loading="lazy"></div>
+					<h3>Acha Flour (900g)</h3>
+					<p>Gluten-free fonio flour, suitable for swallow and pancake. Rich in fibre and protein, and helps control blood sugar. NAFDAC-registered.</p>
+					<p class="price"></p>
+					<div class="add-control"></div>
+				</div>
+
+				<div class="card product" data-id="bean-flour" data-name="Bean Flour (900g)" data-group="food" data-price="6100">
+					<div class="product-shot"><img src="images/smartfoods/New folder/bean flour mockup.png" alt="CNC Bean Flour, 900g" loading="lazy"></div>
 					<h3>Bean Flour (900g)</h3>
 					<p>Made with beans, suitable for akara, moi-moi, pancake, and low-fat akara. NAFDAC-registered.</p>
-					<p class="price">₦3,600</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
+					<p class="price"></p>
+					<div class="add-control"></div>
 				</div>
 
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/fingermillet mockup.png" alt="CNC Finger Millet Flour (Tamba)"></div>
+				<div class="card product" data-id="finger-millet-flour" data-name="Finger Millet Flour (900g)" data-group="food" data-price="6100">
+					<div class="product-shot"><img src="images/smartfoods/New folder/fingermillet mockup.png" alt="CNC Finger Millet Flour (Tamba)" loading="lazy"></div>
 					<h3>Finger Millet Flour (900g)</h3>
 					<p>"Tamba," finger millet with ginger and cloves, suitable for pap.</p>
-					<p class="price">₦3,600</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
-				</div>
-
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/plantain smartmix mockup.png" alt="CNC Plantain Smartmix, 900g"></div>
-					<h3>Plantain Smartmix (1kg)</h3>
-					<p>Plantain-based blend for a quick, wholesome swallow.</p>
-					<p class="price">₦4,200</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
-				</div>
-
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/tom brown mockup.png" alt="CNC Tom Brown, 900g"></div>
-					<h3>Tom Brown (1kg)</h3>
-					<p>Guinea corn, soybeans, groundnut, and sugar: a traditional Nigerian pap.</p>
-					<p class="price">₦3,600</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
+					<p class="price"></p>
+					<div class="add-control"></div>
 				</div>
 
 			</div>
 
-			<h3 class="shop-group-heading">Beverages &amp; Teas</h3>
+			<h3 class="shop-group-heading">Herbal Teas <span class="group-min">Minimum 3, mix and match</span></h3>
 			<div class="grid grid-3 motion-stagger">
 
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/moringa tea mockup.png" alt="CNC Moringa Detox tea"></div>
-					<h3>CNC Moringa Detox</h3>
-					<p>Herbal tea bags positioned for general wellness and detox support. No preservatives or artificial color.</p>
-					<p style="font-size:0.85rem;color:var(--color-accent);font-weight:600;margin-bottom:0.5rem;">Available in Jos only</p>
-					<p class="price">₦4,800</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
-				</div>
-
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/cinnamon tea mockup.png" alt="CNC Cinnamon metabolic-balance tea"></div>
-					<h3>CNC Cinnamon</h3>
-					<p>Metabolic-balance tea bags, positioned within CNC's blood-sugar-friendly beverage range.</p>
-					<p style="font-size:0.85rem;color:var(--color-accent);font-weight:600;margin-bottom:0.5rem;">Available in Jos only</p>
-					<p class="price">₦5,400</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
-				</div>
-
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/zobo tea mockup.png" alt="CNC Zobo tea bags"></div>
+				<div class="card product" data-id="zobo-tea" data-name="CNC Zobo Infusion (Tea Bags)" data-group="tea" data-price="7300">
+					<div class="product-shot"><img src="images/smartfoods/New folder/zobo tea mockup.png" alt="CNC Zobo tea bags" loading="lazy"></div>
 					<h3>CNC Zobo Infusion (Tea Bags)</h3>
 					<p>Hibiscus tea bags, the same Zobo flavor CNC's bottled drink offers, in a tea-bag format.</p>
-					<p style="font-size:0.85rem;color:var(--color-accent);font-weight:600;margin-bottom:0.5rem;">Available in Jos only</p>
-					<p class="price">₦4,800</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
+					<p class="price"></p>
+					<div class="add-control"></div>
 				</div>
 
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/zobo drink mockup.png" alt="CNC Zobo Drink, 50cl bottle"></div>
-					<h3>CNC Zobo Drink (50cl)</h3>
-					<p>Bottled natural hibiscus beverage. No artificial flavour, no preservative.</p>
-					<p style="font-size:0.85rem;color:var(--color-accent);font-weight:600;margin-bottom:0.5rem;">Available in Jos only</p>
-					<p class="price">₦1,000</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
+				<div class="card product" data-id="moringa-tea" data-name="CNC Moringa Detox" data-group="tea" data-price="7300">
+					<div class="product-shot"><img src="images/smartfoods/New folder/moringa tea mockup.png" alt="CNC Moringa Detox tea" loading="lazy"></div>
+					<h3>CNC Moringa Detox</h3>
+					<p>Herbal tea bags positioned for general wellness and detox support. No preservatives or artificial color.</p>
+					<p class="price"></p>
+					<div class="add-control"></div>
 				</div>
 
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/tigernut mockup.png" alt="CNC Tigernut Drink, 50cl bottle"></div>
-					<h3>CNC Tigernut Drink (50cl)</h3>
-					<p>Sweetened with sugar, 100% natural, no artificial flavour or preservative.</p>
-					<p style="font-size:0.85rem;color:var(--color-accent);font-weight:600;margin-bottom:0.5rem;">Available in Jos only</p>
-					<p class="price">₦1,500</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
+				<div class="card product" data-id="cinnamon-tea" data-name="CNC Cinnamon" data-group="tea" data-price="7900">
+					<div class="product-shot"><img src="images/smartfoods/New folder/cinnamon tea mockup.png" alt="CNC Cinnamon metabolic-balance tea" loading="lazy"></div>
+					<h3>CNC Cinnamon</h3>
+					<p>Metabolic-balance tea bags, positioned within CNC's blood-sugar-friendly beverage range.</p>
+					<p class="price"></p>
+					<div class="add-control"></div>
 				</div>
 
 			</div>
 
-			<h3 class="shop-group-heading">Bulk Purchase</h3>
-			<div class="grid grid-3 motion-stagger">
-
-				<div class="card">
-					<div class="product-shot"><img src="images/smartfoods/New folder/Brown beans.jpg" alt="Brown beans"></div>
-					<h3>Brown Beans (5kg)</h3>
-					<p>Bulk-size whole brown beans. Smaller and larger bulk sizes also available. <em>No product photo supplied yet.</em></p>
-					<p class="price">₦8,400</p>
-					<a href="https://www.cncsmartfood.com/shop/" class="btn">Buy Now</a>
-				</div>
-
-			</div>
-
-			<p class="text-center" style="margin-top:2rem;font-size:0.9rem;opacity:0.75;">"Buy Now" sends you to the full CNC Smartfoods shop to complete your purchase.</p>
+			<p class="text-center" style="margin-top:2rem;font-size:0.9rem;opacity:0.75;">All prices include free delivery anywhere in Nigeria.</p>
 		</div>
 	</section>
 
@@ -261,6 +225,73 @@
 			<a href="https://wa.me/+2347089873497" class="btn">WhatsApp Us</a>
 		</div>
 	</section>
+
+	<!-- Basket. Paste the Paystack PUBLIC key (pk_live_...) into data-paystack-key
+	     below. Never put the secret key (sk_...) anywhere on this site. While the
+	     key is empty, checkout sends the order to WhatsApp instead. -->
+	<div class="basket-bar" id="basket-bar" hidden>
+		<div class="basket-bar__info">
+			<span class="basket-bar__summary"><strong id="basket-bar-total">₦0</strong> · <span id="basket-bar-count">0 items</span></span>
+			<span class="basket-bar__status" id="basket-bar-status"></span>
+		</div>
+		<button type="button" class="btn" id="basket-open">View basket</button>
+	</div>
+
+	<dialog class="basket-dialog" id="basket-dialog" aria-labelledby="basket-title" data-paystack-key="">
+		<div class="basket-dialog__head">
+			<h2 id="basket-title">Your basket</h2>
+			<button type="button" class="basket-close" id="basket-close" aria-label="Close basket">&times;</button>
+		</div>
+
+		<div id="basket-view-cart">
+			<ul class="basket-lines" id="basket-lines"></ul>
+			<p class="basket-empty" id="basket-empty">Your basket is empty.</p>
+			<p class="basket-status" id="basket-status" aria-live="polite"></p>
+			<div class="basket-total"><span>Total <small>(free nationwide delivery included)</small></span><strong id="basket-total">₦0</strong></div>
+
+			<form class="basket-form" id="basket-form">
+				<h3>Delivery details</h3>
+				<div class="field">
+					<label for="bk-name">Full name</label>
+					<input id="bk-name" name="name" autocomplete="name" required>
+				</div>
+				<div class="field-row">
+					<div class="field">
+						<label for="bk-email">Email</label>
+						<input id="bk-email" name="email" type="email" autocomplete="email" required>
+					</div>
+					<div class="field">
+						<label for="bk-phone">Phone</label>
+						<input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +\-\(\)]{7,20}" title="Phone number, digits only (spaces, + and - are fine)" required>
+					</div>
+				</div>
+				<div class="field">
+					<label for="bk-address">Delivery address</label>
+					<textarea id="bk-address" name="address" rows="2" autocomplete="street-address" required></textarea>
+				</div>
+				<div class="field">
+					<label for="bk-state">State</label>
+					<select id="bk-state" name="state" required>
+						<option value="">Choose a state</option>
+						<option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT (Abuja)</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option>
+					</select>
+				</div>
+				<div class="field">
+					<label for="bk-notes">Notes <small>(optional)</small></label>
+					<input id="bk-notes" name="notes" maxlength="200">
+				</div>
+				<button type="submit" class="btn basket-pay" id="basket-pay">Pay securely</button>
+				<p class="basket-form-msg" id="basket-form-msg" role="alert"></p>
+				<p class="basket-fineprint" id="basket-fineprint"></p>
+			</form>
+		</div>
+
+		<div id="basket-view-done" class="basket-done" hidden>
+			<h3>Thank you, your order is paid</h3>
+			<p>Your payment reference is <strong id="basket-ref"></strong>. Paystack has emailed you a receipt, and we'll be in touch to arrange delivery.</p>
+			<button type="button" class="btn" id="basket-done-close">Back to the shop</button>
+		</div>
+	</dialog>
 
 </main>
 
@@ -300,5 +331,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/motion.js"></script>
+<script src="assets/basket.js"></script>
 </body>
 </html>

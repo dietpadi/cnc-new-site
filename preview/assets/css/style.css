@@ -647,3 +647,208 @@ section { padding: var(--section-gap) 0; position: relative; }
    "from" state at animation setup time — content is visible by default
    in plain HTML/CSS, so a blocked/slow/failed script never leaves
    anything permanently hidden. */
+
+/* ---------------------------------------------------------------------
+   Shop basket (shop.html + assets/basket.js): ordering terms strip,
+   per-card add/quantity controls, sticky basket bar, checkout dialog.
+   ------------------------------------------------------------------- */
+.order-terms {
+	list-style: none;
+	margin: 0 0 2.5rem;
+	padding: 1rem 1.25rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	background: var(--color-base);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	font-size: 0.92rem;
+	color: var(--color-contrast-2);
+}
+.order-terms li::before {
+	content: "\2713";
+	color: var(--color-accent);
+	font-weight: 700;
+	margin-right: 0.4rem;
+}
+.group-min {
+	display: inline-block;
+	margin-left: 0.6rem;
+	font-family: var(--font-body);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	color: var(--color-accent);
+}
+
+.card.product { display: flex; flex-direction: column; }
+.card.product .price { margin-top: auto; }
+.card.product.in-basket { border-color: var(--color-accent); }
+.add-control { min-height: 48px; display: flex; align-items: center; }
+.add-btn { width: 100%; text-align: center; }
+
+.qty {
+	display: inline-flex;
+	align-items: center;
+	border: 1px solid var(--color-accent);
+	border-radius: var(--radius-sm);
+	overflow: hidden;
+	background: var(--color-base);
+}
+.qty-btn {
+	width: 44px;
+	height: 44px;
+	border: 0;
+	background: transparent;
+	color: var(--color-accent);
+	font-size: 1.3rem;
+	font-weight: 600;
+	line-height: 1;
+	cursor: pointer;
+}
+.qty-btn:hover:not(:disabled) { background: var(--color-accent-2); }
+.qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.qty-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.qty-val { min-width: 2.25rem; text-align: center; font-weight: 700; color: var(--color-contrast); }
+
+.basket-bar {
+	position: fixed;
+	left: 50%;
+	bottom: 1rem;
+	transform: translateX(-50%);
+	width: min(680px, calc(100% - 2rem));
+	z-index: 45;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+	background: var(--color-contrast);
+	color: var(--color-base);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-lg);
+}
+.basket-bar[hidden] { display: none; }
+.basket-bar__info { display: flex; flex-direction: column; min-width: 0; }
+.basket-bar__summary strong { font-size: 1.1rem; }
+.basket-bar__status { font-size: 0.82rem; color: var(--color-gold-soft); }
+.basket-bar.is-ready .basket-bar__status { color: var(--color-accent-soft); }
+.basket-bar .btn { flex-shrink: 0; box-shadow: none; }
+.basket-bar .btn:hover { background: var(--color-accent-soft); border-color: var(--color-accent-soft); transform: none; }
+/* Lift the WhatsApp button above the bar while the basket is showing. */
+body.has-basket .whatsapp-fab { bottom: calc(var(--basket-bar-h, 4.5rem) + 1.75rem); }
+body.has-basket .site-footer { padding-bottom: 6rem; }
+
+.basket-dialog {
+	width: min(560px, calc(100% - 2rem));
+	max-height: calc(100dvh - 2rem);
+	padding: 1.5rem;
+	border: 0;
+	border-radius: var(--radius-lg);
+	background: var(--color-base);
+	color: var(--color-contrast);
+	box-shadow: var(--shadow-lg);
+	overflow-y: auto;
+}
+.basket-dialog::backdrop { background: rgba(25, 31, 23, 0.55); }
+.basket-dialog__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+}
+.basket-dialog__head h2 { margin: 0; font-size: 1.5rem; }
+.basket-close {
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--color-surface);
+	font-size: 1.6rem;
+	line-height: 1;
+	cursor: pointer;
+	color: var(--color-contrast);
+}
+.basket-lines { list-style: none; margin: 0; padding: 0; }
+.basket-lines li {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-areas: "name total" "qty remove";
+	align-items: center;
+	gap: 0.5rem 1rem;
+	padding: 0.9rem 0;
+	border-bottom: 1px solid var(--color-border);
+}
+.basket-line__name { grid-area: name; font-weight: 600; }
+.basket-line__name small { font-weight: 400; color: var(--color-contrast-2); }
+.basket-lines .qty { grid-area: qty; justify-self: start; }
+.basket-line__total { grid-area: total; text-align: right; }
+.basket-line__remove {
+	grid-area: remove;
+	justify-self: end;
+	border: 0;
+	background: none;
+	color: var(--color-contrast-2);
+	text-decoration: underline;
+	font-size: 0.85rem;
+	cursor: pointer;
+	padding: 0.5rem 0;
+}
+.basket-empty { color: var(--color-contrast-2); }
+.basket-empty[hidden] { display: none; }
+.basket-status:not(:empty) {
+	margin: 1rem 0 0;
+	padding: 0.7rem 0.9rem;
+	border-radius: var(--radius-sm);
+	background: var(--color-citrus-tint);
+	color: #7A4410;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+.basket-total {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1rem;
+	margin: 1rem 0 1.5rem;
+	font-size: 1.05rem;
+}
+.basket-total small { color: var(--color-contrast-2); font-size: 0.8rem; }
+.basket-total strong { font-size: 1.35rem; }
+
+.basket-form[hidden] { display: none; }
+.basket-form h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+.basket-form .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.85rem; flex: 1; min-width: 0; }
+.basket-form .field-row { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+.basket-form .field-row .field { min-width: 180px; }
+.basket-form label { font-size: 0.88rem; font-weight: 600; color: var(--color-contrast-2); }
+.basket-form label small { font-weight: 400; }
+.basket-form input,
+.basket-form select,
+.basket-form textarea {
+	font: inherit;
+	font-size: 1rem; /* 16px+ stops iOS zooming into the field */
+	padding: 0.7rem 0.8rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	background: #fff;
+	color: var(--color-contrast);
+	width: 100%;
+}
+.basket-form textarea { resize: vertical; }
+.basket-form input:focus,
+.basket-form select:focus,
+.basket-form textarea:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; border-color: var(--color-accent); }
+.basket-pay { width: 100%; text-align: center; margin-top: 0.5rem; }
+.basket-pay:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.basket-pay:disabled:hover { background: var(--color-accent); border-color: var(--color-accent); }
+.basket-form-msg:not(:empty) { margin: 0.75rem 0 0; color: #A3361F; font-weight: 600; font-size: 0.9rem; }
+.basket-fineprint { margin: 0.75rem 0 0; font-size: 0.82rem; color: var(--color-contrast-2); text-align: center; }
+.basket-done { text-align: center; padding: 1rem 0; }
+.basket-done[hidden] { display: none; }
+
+@media (max-width: 560px) {
+	.basket-bar { bottom: 0.5rem; padding-left: 1rem; }
+	.basket-bar .btn { padding: 0.75rem 1rem; }
+	.basket-dialog { padding: 1.1rem; }
+}
